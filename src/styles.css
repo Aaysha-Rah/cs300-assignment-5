@@ -1,4 +1,55 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 16px;
+    line-height: 1.6;
+}
+
+nav {
+    padding: 12px 0;
+    margin-bottom: 20px;
+}
+
+nav a {
+    padding: 5px;
+}
+
 nav a.active {
     font-weight: bold;
     text-decoration: underline;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 12px;
+    overflow-wrap: anywhere;
+}
+
+:focus-visible {
+    outline: 3px solid blue;
+    outline-offset: 3px;
+}
+
+main:focus {
+    outline: 2px solid blue;
+}
+
+button {
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    body {
+        margin: 10px;
+    }
+
+    main {
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
 }

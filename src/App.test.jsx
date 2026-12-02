@@ -1,15 +1,63 @@
 import { render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi, afterEach } from "vitest";
+import { MemoryRouter } from "react-router";
 import App from "./App.jsx";
 
-// Two sample tests so `npm test` passes from the starter.
-// They do not count toward your required tests. Replace them with tests of your own behavior.
-test("shows the starter heading", () => {
-  render(<App />);
-  expect(screen.getByText("Your application starts here")).toBeInTheDocument();
+afterEach(() => {
+  vi.unstubAllGlobals();
 });
 
-test("renders a main landmark", () => {
-  render(<App />);
-  expect(screen.getByRole("main")).toBeInTheDocument();
+const books = [
+  {
+    id: "books-01",
+    title: "Robot Garden",
+    creator: "Mina Reed",
+    category: "Science fiction",
+    minutes: 240,
+    description: "A practice book."
+  }
+];
+
+function mockFetch() {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => books
+  }));
+}
+
+test("displays books after loading", async () => {
+  mockFetch();
+
+  render(
+    <MemoryRouter initialEntries={["/books"]}>
+      <App />
+    </MemoryRouter>
+  );
+
+  expect(await screen.findByText("Robot Garden"))
+    .toBeInTheDocument();
+});
+
+test("shows not found for an invalid book ID", async () => {
+  mockFetch();
+
+  render(
+    <MemoryRouter initialEntries={["/books/books-99"]}>
+      <App />
+    </MemoryRouter>
+  );
+
+  expect(await screen.findByText("Book Not Found"))
+    .toBeInTheDocument();
+});
+
+test("shows not found for an unknown route", () => {
+  render(
+    <MemoryRouter initialEntries={["/wrong"]}>
+      <App />
+    </MemoryRouter>
+  );
+
+  expect(screen.getByText("Page Not Found"))
+    .toBeInTheDocument();
 });
