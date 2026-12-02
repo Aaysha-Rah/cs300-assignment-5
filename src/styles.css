@@ -1,1 +1,4 @@
-/* Write your own responsive styles and focus treatment here. */
+nav a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
